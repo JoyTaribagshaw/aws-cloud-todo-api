@@ -60,7 +60,12 @@ resource "aws_api_gateway_deployment" "todo" {
   ]
 
   rest_api_id = aws_api_gateway_rest_api.todo_api.id
-  stage_name  = "prod"
+}
+
+resource "aws_api_gateway_stage" "todo" {
+  deployment_id = aws_api_gateway_deployment.todo.id
+  rest_api_id   = aws_api_gateway_rest_api.todo_api.id
+  stage_name    = "prod"
 }
 
 resource "aws_lambda_permission" "apigw_lambda" {
@@ -72,5 +77,5 @@ resource "aws_lambda_permission" "apigw_lambda" {
 }
 
 output "api_url" {
-  value = "${aws_api_gateway_deployment.todo.invoke_url}/tasks"
+  value = "${aws_api_gateway_stage.todo.invoke_url}/tasks"
 }

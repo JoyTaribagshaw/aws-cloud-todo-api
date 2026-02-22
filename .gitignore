@@ -29,3 +29,5 @@ Thumbs.db
 # Misc
 .env
 .cache/
+aws/
+awscliv2.zip
