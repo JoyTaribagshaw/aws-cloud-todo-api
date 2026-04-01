@@ -57,7 +57,18 @@ The infrastructure is modularized for replicability:
 
 ---
 
-## 🚀 Deployment Guide
+## 🚀 Quick Start (Automated)
+To deploy the entire project in one step (requires `make` and prerequisites below):
+
+```bash
+make init     # Install dependencies & init Terraform
+make deploy   # Package and Provision the AWS infrastructure
+make test     # Run CRUD integration tests
+```
+
+---
+
+## 🛠 Component Breakdown
 
 ### Prerequisites
 - [AWS CLI](https://aws.amazon.com/cli/) configured with Admin permissions.

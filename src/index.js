@@ -24,9 +24,13 @@ exports.handler = async (event) => {
     const id = event.pathParameters ? event.pathParameters.id : null;
     const body = event.body ? JSON.parse(event.body) : null;
 
-    const db = await getPool();
+    console.log('Event Resource:', resource);
+    console.log('Event Method:', method);
+    console.log('Event Body:', event.body);
 
     try {
+        const db = await getPool();
+        console.log('Database pool established');
         // Basic Table Setup (Proactive creation)
         await db.execute(`
       CREATE TABLE IF NOT EXISTS tasks (

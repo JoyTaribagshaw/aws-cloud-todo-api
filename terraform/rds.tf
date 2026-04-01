@@ -15,8 +15,8 @@ resource "aws_db_instance" "todo_db" {
   engine_version       = "8.0"
   instance_class       = "db.t3.micro"
   db_name              = "todo_db"
-  username             = "admin"
-  password             = "yoursecurepassword123" # In a real scenario, use Secrets Manager or a variable
+  username             = var.db_username
+  password             = var.db_password
   parameter_group_name = "default.mysql8.0"
   skip_final_snapshot  = true
   publicly_accessible  = false

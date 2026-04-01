@@ -9,3 +9,14 @@ variable "aws_region" {
 variable "project_name" {
   default = "todo-app"
 }
+
+variable "db_username" {
+  description = "Database administrator username"
+  default     = "admin"
+}
+
+variable "db_password" {
+  description = "Database administrator password"
+  sensitive   = true
+  default     = "yoursecurepassword123"
+}
